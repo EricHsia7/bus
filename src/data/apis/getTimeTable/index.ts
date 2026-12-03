@@ -60,7 +60,7 @@ export async function getTimeTable(progress: Progress): Promise<Timetable> {
     const result: Timetable = [];
     const decoder = new TextDecoder();
     for (const api of apis) {
-      const url = getAPIURL(api[0], api[1]);
+      const url = getAPIURL(api[0], api[1], true);
       const sourceId = progress.listen();
       const inflatedData = await fetchInflate(url, function (message) {
         progress.update(sourceId, message.loaded, message.total);

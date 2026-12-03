@@ -96,7 +96,7 @@ export async function getBusShape(progress: Progress): Promise<SimplifiedBusShap
     const result: BusShape = [];
     const decoder = new TextDecoder();
     for (const api of apis) {
-      const url = getAPIURL(api[0], api[1]);
+      const url = getAPIURL(api[0], api[1], true);
       const sourceId = progress.listen();
       const inflatedData = await fetchInflate(url, function (message) {
         progress.update(sourceId, message.loaded, message.total);
@@ -117,7 +117,7 @@ export async function getBusShape(progress: Progress): Promise<SimplifiedBusShap
     const result: Stop = [];
     const decoder = new TextDecoder();
     for (const api of apis) {
-      const url = getAPIURL(api[0], api[1]);
+      const url = getAPIURL(api[0], api[1], true);
       const sourceId = progress.listen();
       const inflatedData = await fetchInflate(url, function (message) {
         progress.update(sourceId, message.loaded, message.total);
