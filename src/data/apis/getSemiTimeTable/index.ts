@@ -73,7 +73,7 @@ export async function getSemiTimeTable(progress: Progress): Promise<SemiTimeTabl
     const result: SemiTimeTable = [];
     const decoder = new TextDecoder();
     for (const api of apis) {
-      const url = getAPIURL(api[0], api[1], true);
+      const url = getAPIURL(api[0], api[1]);
       const sourceId = progress.listen();
       const inflatedData = await fetchInflate(url, function (message) {
         progress.update(sourceId, message.loaded, message.total);
