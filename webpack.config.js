@@ -255,15 +255,19 @@ module.exports = (env, argv) => {
         }),
         new MinimizerPlugin({
           test: /\.css(\?.*)?$/i,
-          minify: MinimizerPlugin.cssnanoMinify,
           parallel: true,
-          minimizerOptions: {
-            preset: [
-              'default',
-              {
-                discardComments: { removeAll: true }
-              }
-            ]
+          minify: {
+            implementation: (input, sourceMap) => {
+              // Require inside the function for parallel workers.
+              const { cssnanoMinify } = require('minimizer-webpack-plugin');
+              return cssnanoMinify(input, sourceMap, {
+                options: {
+                  discardComments: {
+                    removeAll: true
+                  }
+                }
+              });
+            }
           }
         })
       ],
